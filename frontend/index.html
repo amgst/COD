@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cash on Delivery — Order</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="header">
+        <h1>Cash on Delivery</h1>
+        <p class="sub">Complete the form to place your order. Payment is collected on delivery.</p>
+      </header>
+
+      <form id="cod-form" class="card" novalidate>
+        <div id="alert" class="alert hidden" role="alert"></div>
+
+        <label class="field">
+          <span>Full name <abbr title="required">*</abbr></span>
+          <input name="fullName" type="text" autocomplete="name" required />
+        </label>
+
+        <label class="field">
+          <span>Phone <abbr title="required">*</abbr></span>
+          <input name="phone" type="tel" autocomplete="tel" placeholder="+1 555 123 4567" required />
+        </label>
+
+        <label class="field">
+          <span>Shipping address <abbr title="required">*</abbr></span>
+          <textarea name="address1" rows="3" autocomplete="street-address" required></textarea>
+        </label>
+
+        <div class="row">
+          <label class="field">
+            <span>City</span>
+            <input name="city" type="text" autocomplete="address-level2" />
+          </label>
+          <label class="field">
+            <span>Province / State</span>
+            <input name="province" type="text" autocomplete="address-level1" />
+          </label>
+        </div>
+
+        <div class="row">
+          <label class="field">
+            <span>Postal / ZIP</span>
+            <input name="zip" type="text" autocomplete="postal-code" />
+          </label>
+          <label class="field">
+            <span>Country (ISO code)</span>
+            <input name="country" type="text" maxlength="2" placeholder="US" autocomplete="country" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Variant ID <abbr title="required">*</abbr></span>
+          <input
+            name="variantId"
+            type="text"
+            inputmode="numeric"
+            placeholder="e.g. 42424242424242"
+          />
+          <small class="hint">Use a product variant ID from your admin, or pass <code>?product_id=</code> in the URL to prefill from the first variant.</small>
+        </label>
+
+        <input type="hidden" name="productId" id="productId-hidden" value="" />
+
+        <label class="field">
+          <span>Quantity <abbr title="required">*</abbr></span>
+          <input name="quantity" type="number" min="1" step="1" value="1" required />
+        </label>
+
+        <button type="submit" class="btn" id="submit-btn">Place COD order</button>
+      </form>
+
+      <footer class="footer">
+        <p>Orders are created as <strong>pending</strong> with note “COD Order”.</p>
+      </footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

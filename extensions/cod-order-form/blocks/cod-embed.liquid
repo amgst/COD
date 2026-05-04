@@ -1,0 +1,93 @@
+{% liquid
+  assign proxy_path = block.settings.proxy_path | default: '/apps/cod'
+  assign button_label = block.settings.button_label | default: 'Cash on Delivery'
+  assign mode = block.settings.display_mode | default: 'button'
+  assign prefill_enabled = block.settings.prefill_product
+
+  assign prefill_query = ''
+  if prefill_enabled and product
+    assign prefill_query = '?product_id=' | append: product.id
+    if product.selected_or_first_available_variant
+      assign prefill_query = prefill_query | append: '&variant_id=' | append: product.selected_or_first_available_variant.id
+    endif
+  endif
+%}
+
+<div id="cod-app-embed-{{ block.id }}" data-cod-proxy-path="{{ proxy_path | escape }}" data-cod-query="{{ prefill_query | escape }}"></div>
+
+<script>
+  (function () {
+    var root = document.getElementById('cod-app-embed-{{ block.id }}');
+    if (!root) return;
+
+    var proxyPath = root.getAttribute('data-cod-proxy-path') || '/apps/cod';
+    var query = root.getAttribute('data-cod-query') || '';
+    var src = proxyPath + query;
+    var mode = {{ mode | json }};
+    var buttonLabel = {{ button_label | json }};
+
+    if (mode === 'inline') {
+      var iframe = document.createElement('iframe');
+      iframe.src = src;
+      iframe.title = 'COD order form';
+      iframe.style.width = '100%';
+      iframe.style.minHeight = '760px';
+      iframe.style.border = '0';
+      iframe.style.display = 'block';
+      root.appendChild(iframe);
+      return;
+    }
+
+    var link = document.createElement('a');
+    link.href = src;
+    link.textContent = buttonLabel;
+    link.style.display = 'inline-flex';
+    link.style.alignItems = 'center';
+    link.style.justifyContent = 'center';
+    link.style.padding = '10px 14px';
+    link.style.borderRadius = '8px';
+    link.style.background = '#0f766e';
+    link.style.color = '#ffffff';
+    link.style.fontWeight = '600';
+    link.style.textDecoration = 'none';
+    root.appendChild(link);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "COD order form",
+  "target": "body",
+  "settings": [
+    {
+      "type": "text",
+      "id": "proxy_path",
+      "label": "Storefront proxy path",
+      "default": "/apps/cod",
+      "info": "Must match your app proxy storefront path."
+    },
+    {
+      "type": "select",
+      "id": "display_mode",
+      "label": "Display mode",
+      "default": "button",
+      "options": [
+        { "value": "button", "label": "Button link" },
+        { "value": "inline", "label": "Inline iframe form" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Cash on Delivery"
+    },
+    {
+      "type": "checkbox",
+      "id": "prefill_product",
+      "label": "Prefill product/variant on product pages",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

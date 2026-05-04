@@ -1,0 +1,20 @@
+{
+  "name": "shopify-cod-order-form",
+  "version": "1.0.0",
+  "description": "Minimal Shopify custom app: Cash on Delivery order form (Admin API only)",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": ["shopify", "cod", "express"],
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0"
+  }
+}
